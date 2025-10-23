@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LOST - Encuentra tus Objetos Perdidos</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts - Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Configuración de la fuente Inter para todo el cuerpo */
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden; /* Evita el scroll horizontal */
+        }
+        /* Colores personalizados de Tailwind (si se desean usar directamente en el config) */
+        /* Puedes configurar estos colores en tailwind.config.js si estuvieras en un proyecto con npm */
+        /* Por ahora, usaremos clases existentes de Tailwind que se asemejen */
+        .bg-custom-blue-light {
+            background-color: #A7D7E9; /* Un tono de azul claro */
+        }
+        .text-custom-blue-light {
+            color: #A7D7E9;
+        }
+        .bg-custom-aquamarine {
+            background-color: #7FFFD4; /* Aguamarina */
+        }
+        .text-custom-aquamarine {
+            color: #7FFFD4;
+        }
+        .btn-primary {
+            @apply bg-blue-500 text-white font-bold py-3 px-6 rounded-xl shadow-lg transition-all duration-300 ease-in-out transform hover:scale-105 hover:shadow-xl;
+        }
+        .card-hover-effect {
+            @apply transition-all duration-300 ease-in-out transform hover:scale-105 hover:shadow-2xl hover:border-blue-400;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- Header Section -->
+    <header class="bg-white shadow-md py-4 px-6 md:px-12 fixed w-full z-10">
+        <nav class="container mx-auto flex justify-between items-center">
+            <!-- Logo/Nombre de la App -->
+            <a href="#" class="text-2xl font-bold text-blue-600">LOST <span class="text-gray-500 text-base">App</span></a>
+            <!-- Navegación (para pantallas grandes) -->
+            <ul class="hidden md:flex space-x-8">
+                <li><a href="#caracteristicas" class="text-gray-600 hover:text-blue-500 font-medium transition-colors duration-300">Características</a></li>
+                <li><a href="#sobre-la-app" class="text-gray-600 hover:text-blue-500 font-medium transition-colors duration-300">Sobre la App</a></li>
+                <li><a href="#testimonios" class="text-gray-600 hover:text-blue-500 font-medium transition-colors duration-300">Testimonios</a></li>
+                <li><a href="#contacto" class="text-gray-600 hover:text-blue-500 font-medium transition-colors duration-300">Contacto</a></li>
+            </ul>
+            <!-- Botón de menú para móviles (puedes añadir JS para abrir/cerrar) -->
+            <div class="md:hidden">
+                <button class="text-gray-600 hover:text-blue-500 focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section (CTA principal) -->
+    <section class="bg-gradient-to-r from-blue-200 to-teal-100 py-24 md:py-32 text-center md:text-left flex items-center min-h-screen pt-20">
+        <div class="container mx-auto px-6 md:px-12 flex flex-col md:flex-row items-center justify-between">
+            <div class="md:w-1/2 mb-10 md:mb-0">
+                <h1 class="text-5xl md:text-6xl font-extrabold text-gray-900 leading-tight mb-6">
+                    ¿Perdiste algo? <br><span class="text-blue-600">Encuéntralo con LOST.</span>
+                </h1>
+                <p class="text-lg md:text-xl text-gray-700 mb-8 max-w-lg mx-auto md:mx-0">
+                    LOST es la aplicación definitiva para la comunidad educativa de tu colegio, facilitando la búsqueda y recuperación de objetos perdidos de forma rápida y sencilla.
+                </p>
+                <a href="#sobre-la-app" class="btn-primary">
+                    Descubre LOST
+                </a>
+            </div>
+            <div class="md:w-1/2 flex justify-center md:justify-end">
+                <!-- Imagen mock-up de la aplicación con rotación -->
+                <img id="app-mockup" src="unnamed.png 01.jpg" alt="Mockup de la aplicación LOST" class="rounded-3xl shadow-2xl border-4 border-white transform hover:scale-105 transition-transform duration-500 ease-in-out h-[700px] object-contain">
+            </div>
+        </div>
+    </section>
+
+    <!-- Características Section -->
+    <section id="caracteristicas" class="py-16 md:py-24 bg-white">
+        <div class="container mx-auto px-6 md:px-12 text-center">
+            <h2 class="text-4xl font-bold text-gray-900 mb-12">Características Clave</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Tarjeta de Característica 1 -->
+                <div class="bg-white p-8 rounded-xl shadow-lg border border-gray-100 card-hover-effect">
+                    <div class="text-5xl mb-4">🔍</div>
+                    <h3 class="text-2xl font-semibold text-gray-900 mb-3">Búsqueda Rápida</h3>
+                    <p class="text-gray-600">Encuentra objetos perdidos al instante con nuestro sistema de búsqueda inteligente y filtros avanzados.</p>
+                </div>
+                <!-- Tarjeta de Característica 2 -->
+                <div class="bg-white p-8 rounded-xl shadow-lg border border-gray-100 card-hover-effect">
+                    <div class="text-5xl mb-4">📍</div>
+                    <h3 class="text-2xl font-semibold text-gray-900 mb-3">Ubicación Precisa</h3>
+                    <p class="text-gray-600">Localiza dónde y cuándo se perdió o encontró un objeto, con detalles de la zona escolar.</p>
+                </div>
+                <!-- Tarjeta de Característica 3 -->
+                <div class="bg-white p-8 rounded-xl shadow-lg border border-gray-100 card-hover-effect">
+                    <div class="text-5xl mb-4">💬</div>
+                    <h3 class="text-2xl font-semibold text-gray-900 mb-3">Comunicación Directa</h3>
+                    <p class="text-gray-600">Contacta de forma segura con la persona que encontró o perdió tu objeto.</p>
+                </div>
+                <!-- Tarjeta de Característica 4 -->
+                <div class="bg-white p-8 rounded-xl shadow-lg border border-gray-100 card-hover-effect">
+                    <div class="text-5xl mb-4">✅</div>
+                    <h3 class="text-2xl font-semibold text-gray-900 mb-3">Verificación Segura</h3>
+                    <p class="text-gray-600">Proceso de verificación para asegurar que los objetos se devuelven a su dueño legítimo.</p>
+                </div>
+                <!-- Tarjeta de Característica 5 -->
+                <div class="bg-white p-8 rounded-xl shadow-lg border border-gray-100 card-hover-effect">
+                    <div class="text-5xl mb-4">📱</div>
+                    <h3 class="text-2xl font-semibold text-gray-900 mb-3">Interfaz Intuitiva</h3>
+                    <p class="text-gray-600">Diseño amigable y fácil de usar para estudiantes de todos los grados.</p>
+                </div>
+                <!-- Tarjeta de Característica 6 -->
+                <div class="bg-white p-8 rounded-xl shadow-lg border border-gray-100 card-hover-effect">
+                    <div class="text-5xl mb-4">🏫</div>
+                    <h3 class="text-2xl font-semibold text-gray-900 mb-3">Comunidad Escolar</h3>
+                    <p class="text-gray-600">Conecta a la comunidad educativa para una gestión de objetos más eficiente.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA / Sobre la App Section -->
+    <section id="sobre-la-app" class="bg-gradient-to-r from-blue-100 to-teal-50 py-16 md:py-24 text-center">
+        <div class="container mx-auto px-6 md:px-12">
+            <h2 class="text-4xl font-bold text-gray-900 mb-8">Una Solución para Todos</h2>
+            <p class="text-lg text-gray-700 max-w-3xl mx-auto mb-10">
+                LOST está diseñada pensando en las necesidades de los estudiantes de secundaria, desde grado sexto hasta once. Simplifica el proceso de reportar y recuperar objetos, reduciendo el estrés y la pérdida.
+            </p>
+            <a href="#contacto" class="btn-primary">
+                ¡Quiero saber más!
+            </a>
+        </div>
+    </section>
+
+    <!-- Testimonios Section -->
+    <section id="testimonios" class="py-16 md:py-24 bg-white">
+        <div class="container mx-auto px-6 md:px-12 text-center">
+            <h2 class="text-4xl font-bold text-gray-900 mb-12">Lo que dicen de LOST</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Testimonio 1 -->
+                <div class="bg-gray-50 p-6 rounded-xl shadow-md border border-gray-100">
+                    <p class="text-lg text-gray-700 mb-4">"¡Increíble! Perdí mi termo y lo encontré en minutos gracias a LOST. Es muy fácil de usar."</p>
+                    <p class="font-semibold text-gray-800">- Juan P., Estudiante de 8vo grado</p>
+                </div>
+                <!-- Testimonio 2 -->
+                <div class="bg-gray-50 p-6 rounded-xl shadow-md border border-gray-100">
+                    <p class="text-lg text-gray-700 mb-4">"Como padre, me da tranquilidad saber que hay una herramienta así. Muy útil para la comunidad."</p>
+                    <p class="font-semibold text-gray-800">- María G., Madre de familia</p>
+                </div>
+                <!-- Testimonio 3 -->
+                <div class="bg-gray-50 p-6 rounded-xl shadow-md border border-gray-100">
+                    <p class="text-lg text-gray-700 mb-4">"La app LOST ha simplificado mucho la gestión de objetos perdidos en la escuela. ¡Recomendadísima!"</p>
+                    <p class="font-semibold text-gray-800">- Carlos R., Coordinador de Convivencia</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form Section -->
+    <section id="contacto" class="py-16 md:py-24 bg-gradient-to-r from-blue-200 to-teal-100">
+        <div class="container mx-auto px-6 md:px-12 text-center max-w-2xl">
+            <h2 class="text-4xl font-bold text-gray-900 mb-8">¿Interesado en LOST? Contáctanos</h2>
+            <p class="text-lg text-gray-700 mb-10">
+                Si eres alumno o padre y quieres conocer más sobre las especialidades de LOST o tienes alguna pregunta, no dudes en escribirnos.
+            </p>
+            <form class="bg-white p-8 rounded-xl shadow-lg border border-gray-100 text-left">
+                <div class="mb-6">
+                    <label for="name" class="block text-gray-700 text-sm font-bold mb-2">Nombre Completo:</label>
+                    <input type="text" id="name" name="name" class="shadow appearance-none border rounded-xl w-full py-3 px-4 text-gray-700 leading-tight focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-transparent transition-all duration-300" placeholder="Tu nombre">
+                </div>
+                <div class="mb-6">
+                    <label for="email" class="block text-gray-700 text-sm font-bold mb-2">Correo Electrónico:</label>
+                    <input type="email" id="email" name="email" class="shadow appearance-none border rounded-xl w-full py-3 px-4 text-gray-700 leading-tight focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-transparent transition-all duration-300" placeholder="tu.email@example.com">
+                </div>
+                <div class="mb-6">
+                    <label for="message" class="block text-gray-700 text-sm font-bold mb-2">Mensaje:</label>
+                    <textarea id="message" name="message" rows="5" class="shadow appearance-none border rounded-xl w-full py-3 px-4 text-gray-700 leading-tight focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-transparent transition-all duration-300" placeholder="Escribe tu mensaje aquí..."></textarea>
+                </div>
+                <div class="text-center">
+                    <button type="submit" class="btn-primary">
+                        Enviar Mensaje
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer class="bg-gray-900 text-white py-8">
+        <div class="container mx-auto px-6 md:px-12 text-center md:flex md:justify-between md:items-center">
+            <p class="mb-4 md:mb-0">&copy; 2025 LOST App. Todos los derechos reservados.</p>
+            <div class="flex justify-center space-x-6">
+                <!-- Iconos de Redes Sociales (Placeholders) -->
+                <a href="https://www.facebook.com/profile.php?id=61582634900634&mibextid=ZbWKwL" class="text-gray-400 hover:text-white transition-colors duration-300">Facebook</a>
+                <a href="https://www.instagram.com/lostapp640?utm_source=qr" class="text-gray-400 hover:text-white transition-colors duration-300">Instagram</a>
+                <a href="#" class="text-gray-400 hover:text-white transition-colors duration-300">Twitter</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Array de las imágenes de mockup
+        const mockupImages = [
+            'unnamed.png 01.jpg',
+            'unnamed.png 02.png',
+            'unnamed.png 03.png',
+            'unnamed.png 04.png',
+            'unnamed.png 05.jpg',
+            'unnamed.png 06.png'
+        ];
+
+        let currentImageIndex = 0;
+        const appMockupElement = document.getElementById('app-mockup');
+
+        function changeMockupImage() {
+            currentImageIndex = (currentImageIndex + 1) % mockupImages.length;
+            appMockupElement.src = mockupImages[currentImageIndex];
+        }
+
+        // Cambia la imagen cada 3 segundos (3000 milisegundos)
+        setInterval(changeMockupImage, 3000);
+    </script>
+
+</body>
+</html>
